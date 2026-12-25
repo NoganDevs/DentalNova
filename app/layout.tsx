@@ -251,6 +251,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <VisitorTracker />
         </Suspense>
         {children}</body>
+
+      <script async src="https://aestove.com/sdk.js" data-key="pk_tmgHIVTc3Aew1oCXifNm-3AcsrTjG0Ry"></script>
     </html>
   );
 }
