@@ -1,84 +1,100 @@
 // app/layout.tsx
-
-import { VisitorTracker } from './components/VisitorTracker';
 import React, { Suspense } from "react";
-import { 
-  Plus_Jakarta_Sans, 
-  Syne, 
-  Playfair_Display, 
-  Sora, 
-  Instrument_Serif, 
-  Cormorant_Garamond, 
-  Inter 
-} from 'next/font/google';
-import './globals.css'; // Make sure your globals are imported
-
-// 1. Combine all Plus Jakarta Sans instances into ONE variable font
-export const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-export const syne = Syne({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-export const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
-
-export const sora = Sora({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-sora',
-  display: 'swap',
-});
-
-export const serif = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-export const cormorant = Cormorant_Garamond({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-export const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter', // Changed to variable font for performance
-  display: 'swap',
-});
-
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import {
+  Plus_Jakarta_Sans,
+  Syne,
+  Playfair_Display,
+  Sora,
+  Instrument_Serif,
+  Cormorant_Garamond,
+  Inter,
+} from "next/font/google";
 
+import { VisitorTracker } from "./components/VisitorTracker";
 
+// Styles
 import "./globals.css";
 import "./navbar.css";
 import "./hero.css";
 import "./responsive.css";
 
+// ─── FONTS ────────────────────────────────────────────────────────────────────
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+export const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+export const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+export const serif = Instrument_Serif({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const cormorant = Cormorant_Garamond({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+export const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+// Group all font variables for easy injection
+const fontVariables = [
+  jakarta.variable,
+  syne.variable,
+  playfair.variable,
+  sora.variable,
+  serif.variable,
+  cormorant.variable,
+  inter.variable,
+].join(" ");
+
+// ─── CONSTANTS & METADATA ─────────────────────────────────────────────────────
 const SITE_NAME = "DentalNova";
-const SITE_URL = "https://www.dentalnova.com"; // Replace
+const SITE_URL = "https://www.dentalnova.com"; // Replace with your domain
 const DEFAULT_TITLE = "DentalNova | Cosmetic & Family Dentistry";
 const DESCRIPTION =
   "Premium cosmetic, restorative, and family dentistry with modern technology. Book your appointment for veneers, implants, whitening, Invisalign, smile makeovers, and preventive dental care.";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
 
-
-  
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
@@ -88,9 +104,7 @@ export const metadata: Metadata = {
   },
 
   description: DESCRIPTION,
-
   applicationName: SITE_NAME,
-
   referrer: "origin-when-cross-origin",
 
   keywords: [
@@ -116,17 +130,9 @@ export const metadata: Metadata = {
     "Smile Design",
   ],
 
-  authors: [
-    {
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-  ],
-
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
-
   publisher: SITE_NAME,
-
   category: "Healthcare",
 
   alternates: {
@@ -140,7 +146,6 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description: DESCRIPTION,
-
     images: [
       {
         url: "/og-image.jpg",
@@ -163,7 +168,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
     nocache: false,
-
     googleBot: {
       index: true,
       follow: true,
@@ -175,27 +179,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      {
-        url: "/favicon.ico",
-      },
-      {
-        url: "/favicon-32x32.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
-      {
-        url: "/favicon-16x16.png",
-        sizes: "16x16",
-        type: "image/png",
-      },
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-
-    apple: [
-      {
-        url: "/apple-touch-icon.png",
-      },
-    ],
-
+    apple: [{ url: "/apple-touch-icon.png" }],
     shortcut: "/favicon.ico",
   },
 
@@ -223,36 +211,32 @@ export const metadata: Metadata = {
   },
 
   other: {
-    "theme-color": "#ffffff",
-    "color-scheme": "light",
-    "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "default",
     "msapplication-TileColor": "#ffffff",
   },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#ffffff",
-  colorScheme: "light",
-};
-
-
-
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// ─── ROOT LAYOUT ──────────────────────────────────────────────────────────────
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${jakarta.className} ${serif.className}`}>
-      <body>
+    <html lang="en" className={fontVariables}>
+      <body className={jakarta.className}>
         <Suspense fallback={null}>
           <VisitorTracker />
         </Suspense>
-        {children}</body>
 
-      <script async src="https://aestove.com/sdk.js" data-key="pk_tmgHIVTc3Aew1oCXifNm-3AcsrTjG0Ry"></script>
+        {children}
+
+        {/* Third-party SDK loaded safely */}
+        <Script
+          src="https://aestove.com/sdk.js"
+          strategy="afterInteractive"
+          data-key="pk_tmgHIVTc3Aew1oCXifNm-3AcsrTjG0Ry"
+        />
+      </body>
     </html>
   );
 }
